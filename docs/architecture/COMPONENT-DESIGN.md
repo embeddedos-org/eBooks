@@ -15,11 +15,11 @@
 | Repository README | [`README.md`](../../README.md) | Status label, place in EoS, layout, preview and contribution steps | Not named (OD-7) |
 | Licence | [`LICENSE`](../../LICENSE) | MIT terms, copyright EmbeddedOS (EoS) Research Foundation | Not named (OD-7) |
 
-This document set (`docs/architecture/`) is added on branch `docs/architecture-v10-2-1`; it is not on `master` at 9fd0b52 and is not counted as a subsystem.
+This document set (`docs/architecture/`) is added by this change. The baseline this document describes is `master` at 9fd0b52, which has no `docs/architecture/` directory. The set is not counted as a subsystem.
 
 ## Public interfaces
 
-- **GitBook Git Sync site file.** [`gitbook-docs.yaml`](../../gitbook-docs.yaml) declares `$schema: https://api.gitbook.com/gitbook-docs.yaml`. That schema (fetched 2026-12-16; not pinned or vendored here) calls the file "the canonical contract for what can be authored in Git Sync to drive a site's structure". It requires `site.title` and `site.structure`, and each `type: space` node requires `type`, `key`, `title`, `path` and `content` (with `content.directory`). This is the only machine-read interface.
+- **GitBook Git Sync site file.** [`gitbook-docs.yaml`](../../gitbook-docs.yaml) declares `$schema: https://api.gitbook.com/gitbook-docs.yaml`. That schema (fetched 2026-12-16; not pinned or vendored here) calls the file "the canonical contract for what can be authored in Git Sync to drive a site's structure". It requires `site.title` and `site.structure`, and each `type: space` node requires `type`, `key`, `title`, `path` and `content` (with `content.directory`). This is the only machine-read *configuration* interface; the Markdown pages below are also read by the GitBook service.
 - **Markdown pages** under `documentation/`, read by GitBook (when a Git Sync integration is connected, not verified) and by readers on GitHub.
 - **Table-of-contents convention.** `documentation/SUMMARY.md:` uses the GitBook `SUMMARY.md` list form (`* [Introduction](README.md)`), but the trailing colon in the file name means it does not have the conventional name.
 
@@ -83,7 +83,7 @@ The diagram's dotted nodes are target.
 
 - **Path:** [`LICENSE`](../../LICENSE).
 - **Responsibility:** MIT licence for the repository, "Copyright (c) 2026 EmbeddedOS (EoS) Research Foundation".
-- **Public interface:** the licence text; [`README.md`](../../README.md) section "License" repeats it.
+- **Public interface:** the licence text; [`README.md`](../../README.md) section "License" links to this file and repeats the copyright line, not the licence text.
 - **Internal structure and dependencies:** none.
 - **Tests:** none.
 

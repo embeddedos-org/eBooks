@@ -42,7 +42,7 @@ flowchart TB
   reg -.->|"assigned, not implemented"| repo
 ```
 
-The book counts for the portals come from the organisation [architecture §2](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/architecture.md#2-repository-and-artifact-ownership); they were not re-counted here.
+The book counts for the portals come from the organisation [architecture §2](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/architecture.md#2-repository-and-artifact-ownership); they were not re-counted here.
 
 ## Deployment or build targets
 

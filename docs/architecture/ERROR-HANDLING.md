@@ -45,14 +45,15 @@ None in this repository. Any retry of a GitBook sync is behaviour of the externa
 
 ## Pass, fail and not run
 
-eBooks has no checks, so every check named in the target state is **not run** today. Under ADR-208, a check that did not run, timed out or is a stub is never reported as a pass. A book that states a target is supported must cite a receipt whose result is pass for that exact target, operation and artifact (ADR-208, EC06); a skipped or unavailable run is shown as not run or blocked, not as supported.
+eBooks has no checks, so every check named in the target state is **not run** today. Under ADR-208, a check that did not run, timed out or is a stub is never reported as a pass. A book that states a target is supported must cite a receipt whose result is pass for that exact target, operation, artifact and profile (ADR-208, EC06; never borrowed across targets, operations or profiles, see [DATA-FLOW.md](DATA-FLOW.md#target-state-v1021) and [SECURITY-ARCHITECTURE.md](SECURITY-ARCHITECTURE.md)); a skipped or unavailable run is shown as not run or blocked, not as supported.
 
 ```mermaid
 flowchart TD
-  claim["Status statement in a book"] --> rec{"Receipt (EC06) for exact target and operation?"}
+  claim["Status statement in a book"] --> rec{"Receipt (EC06) for the exact target, operation, artifact and profile?"}
   rec -->|"result: pass"| show["Show as verified, with link"]
   rec -->|"fail / blocked / unsupported"| failr["Show the actual result"]
-  rec -->|"none / timeout / stub / not run"| nr["Show as not run or not verified"]
+  rec -->|"pass, but a different artifact or profile"| nr["Show as not run or not verified"]
+  rec -->|"none / timeout / stub / not run"| nr
 ```
 
 The diagram is target.

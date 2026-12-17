@@ -44,7 +44,11 @@ Repository licence: MIT ([`LICENSE`](../../LICENSE)), restated in [`README.md`](
 
 ## Current state
 
-No build or runtime dependencies beyond the GitBook schema reference in [`gitbook-docs.yaml`](../../gitbook-docs.yaml).
+There is no local build toolchain in this repository. The only declared build-time
+dependency is the GitBook schema referenced by [`gitbook-docs.yaml`](../../gitbook-docs.yaml).
+Rendering is not local: where a Git Sync integration is connected, producing the
+published pages depends on the external GitBook service listed above. That
+dependency is outside this repository and is not verified here.
 
 ## Target state (v10.2.1)
 

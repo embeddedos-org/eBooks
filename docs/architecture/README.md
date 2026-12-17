@@ -4,11 +4,11 @@
 - Last verified against: master at 9fd0b52
 - Organisation design: EoS v10.2.1 (`.github/docs/ecosystem/`)
 
-This directory is the architecture document set for eBooks, written to the organisation [architecture template](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/architecture-template.md). The [adoption map](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/adoption-map.md) assigns eBooks the **short variant**. The repository holds four subsystems in five tracked files, so each file is short, but every subsystem has its own subsection ([COMPONENT-DESIGN.md](COMPONENT-DESIGN.md)) and the set is traced to the design flows below.
+This directory is the architecture document set for eBooks, written to the organisation [architecture template](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/architecture-template.md). The [adoption map](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/adoption-map.md) assigns eBooks the **short variant**. The repository holds four subsystems in five tracked files, so each file is short, but every subsystem has its own subsection ([COMPONENT-DESIGN.md](COMPONENT-DESIGN.md)) and the set is traced to the design flows below.
 
 ## Role in the ecosystem
 
-eBooks is the "Books" repository (adoption map) of the EoS Ecosystem product family (architecture §1.1: "Recipes, reference products, docs, compatibility, discovery"). The adoption map gives it no runtime layer (L0 to L10) and no ebuild engineering plane (EP0 to EP6); EI30 asks the adoption map to give every repository one. Architecture §14 groups it with the two portals and embeddedos-org as "education and evidence-backed discovery". It enters the [end-to-end flow](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/end-to-end-flow.md) at stage 1 (intent and discovery) as "education, currently a scaffold". The target responsibility in architecture §2 is "long-form education tied to scoped status". The capability register separately names "eBooks/developer portal + component docs" as owner of register entries F12, S2-28 and S2-29 (versioned API and developer documentation); see the traceability table.
+eBooks is the "Books" repository (adoption map) of the EoS Ecosystem product family (architecture §1.1: "Recipes, reference products, docs, compatibility, discovery"). The adoption map gives it no runtime layer (L0 to L10) and no ebuild engineering plane (EP0 to EP6); EI30 asks the adoption map to give every repository one. Architecture §14 groups it with the two portals and embeddedos-org as "education and evidence-backed discovery". It enters the [end-to-end flow](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/end-to-end-flow.md) at stage 1 (intent and discovery) as "education, currently a scaffold". The target responsibility in architecture §2 is "long-form education tied to scoped status". The capability register separately names "eBooks/developer portal + component docs" as owner of register entries F12, S2-28 and S2-29 (versioned API and developer documentation); see the traceability table.
 
 Today the repository contains:
 
@@ -76,7 +76,7 @@ Status words: implemented, partial, not implemented, not applicable. "Register F
 | `diagrams/08-qualification-lanes.mmd`, node E0 "G0: inventory, contracts, ownership, security track EI15, claims EI16" | Diagram | Inventory entry, owners, claim discipline | partial | Scaffold label in [`README.md`](../../README.md); no inventory entry (EI01), no owners (OD-7), no claim check (EI16) |
 | `diagrams/03`, `04`, `05`, `06`, `07`, `09` | Diagram | None | not applicable | No adoption-journey step, hardware authorization, build DAG node, runtime unit, update path or silicon part ([EXECUTION-FLOW.md](EXECUTION-FLOW.md#place-in-the-end-to-end-flow)) |
 | `baseline/diagrams/08-gates.mmd`, node G0 "Truth G0" | Diagram | Gate of register F12, S2-28, S2-29 | not implemented | Register `v10.status` is `planned_unverified` for all three |
-| `baseline/diagrams/07-engineering.mmd`, node A "Architecture and ADR" | Diagram | Architecture records | partial | This set, on a branch; no `decisions/` directory at 9fd0b52 |
+| `baseline/diagrams/07-engineering.mmd`, node A "Architecture and ADR" | Diagram | Architecture records | partial | Baseline `master` at 9fd0b52 has neither this set nor a `decisions/` directory; this change adds the architecture records only |
 | `baseline/diagrams/01` to `06` | Diagram | None | not applicable | Runtime, hardware, storage, daemon, update and control-authority views; eBooks has no part in them |
 | End-to-end stage 1 | Stage | Owning repository ("education, currently a scaffold") | partial | Scaffold only; produces none of the stage-1 artifacts |
 | End-to-end stage 12 | Stage | "public claims generated from evidence"; EI11b at G6 | not implemented | No content and no generator |
@@ -90,13 +90,13 @@ Status words: implemented, partial, not implemented, not applicable. "Register F
 
 | ADR | Relation | Ratification status in this repository |
 | --- | --- | --- |
-| [ADR-204](https://github.com/embeddedos-org/.github/blob/master/decisions/ADR-204-two-entry-journeys-and-three-release-scopes.md) Two entry journeys and three release scopes | Reference (ref) | Not started: `decisions/RATIFY-ADR-204.md` does not exist at 9fd0b52. ADR-204's ratification table says eBooks "Co-owns EI11a/EI11b content only if the books move into eBooks". |
+| [ADR-204](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/decisions/ADR-204-two-entry-journeys-and-three-release-scopes.md) Two entry journeys and three release scopes | Reference (ref) | Not started: `decisions/RATIFY-ADR-204.md` does not exist at 9fd0b52. ADR-204's ratification table says eBooks "Co-owns EI11a/EI11b content only if the books move into eBooks". |
 
 ADR-205, ADR-207 and ADR-208 are cited in the target-state sections for the constraints they place on published status, signing authority and zones; eBooks does not ratify them.
 
 ## Contracts produced and consumed
 
-The [contract index](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/contracts/contract-index.csv) names eBooks as neither producer nor consumer of any contract (EC01 to EC19). The owned backlog item EI11b references EC06 (test receipt) and EC07 (component release); if eBooks publishes support status it would consume them, which the contract index does not yet record (see [DATA-FLOW.md](DATA-FLOW.md)). The exercise format has no row (EI29).
+The [contract index](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/contracts/contract-index.csv) names eBooks as neither producer nor consumer of any contract (EC01 to EC19). Backlog item EI11b, which eBooks co-owns only if the books move into eBooks, references EC06 (test receipt) and EC07 (component release); if eBooks publishes support status it would consume them, which the contract index does not yet record (see [DATA-FLOW.md](DATA-FLOW.md)). The exercise format has no row (EI29).
 
 ## Backlog items owned
 
@@ -115,7 +115,7 @@ No local ADRs: there is no `decisions/`, `adr/` or `docs/adr/` directory at 9fd0
 ## Organisation design
 
 - Package: <https://github.com/embeddedos-org/.github/tree/master/docs/ecosystem>
-- End-to-end flow: <https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/end-to-end-flow.md>
+- End-to-end flow: <https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/end-to-end-flow.md>
 - Adoption issue: [eBooks#1](https://github.com/embeddedos-org/eBooks/issues/1)
 - Backlog issues: [EI11b, EoStudio#150](https://github.com/embeddedos-org/EoStudio/issues/150)
 
@@ -130,7 +130,7 @@ No local ADRs: there is no `decisions/`, `adr/` or `docs/adr/` directory at 9fd0
 
 ## Current state
 
-A GitBook scaffold with no book content ([`README.md`](../../README.md), [`gitbook-docs.yaml`](../../gitbook-docs.yaml)). No CI workflows, no local ADRs, no CODEOWNERS file. In the traceability table no row is implemented; four rows are partial (stage 1 entry in diagram 00 and in the stage table, the G0 claim discipline through the scaffold label, and the architecture record that exists only on a branch).
+A GitBook scaffold with no book content ([`README.md`](../../README.md), [`gitbook-docs.yaml`](../../gitbook-docs.yaml)). No CI workflows, no local ADRs, no CODEOWNERS file. In the traceability table no row is implemented; four rows are partial (stage 1 entry in diagram 00 and in the stage table, the G0 claim discipline through the scaffold label, and the architecture records added by this change, with no `decisions/` directory).
 
 ## Target state (v10.2.1)
 
@@ -138,7 +138,7 @@ Per the adoption map: keep the scaffold label, move the books in or drop co-owne
 
 ## Gap tracking
 
-The gaps in this set that no existing backlog item covered are tracked in [eBooks#2](https://github.com/embeddedos-org/eBooks/issues/2) (one checklist; P1 gaps have their own linked issues). Organisation-level gaps found in the first pass became backlog items EI27 to EI35 in the [ecosystem backlog](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/backlog/ecosystem-backlog.yaml). Gaps found in the second pass (2026-12-16, design-flow traceability) are in the "Second pass" section of [eBooks#2](https://github.com/embeddedos-org/eBooks/issues/2); those whose fix belongs in the organisation design are tracked there by EI36 to EI40 in the [ecosystem backlog](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/backlog/ecosystem-backlog.yaml) or by open decisions OD-13 to OD-16 ([open decisions](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/open-decisions.md)).
+The gaps in this set that no existing backlog item covered are tracked in [eBooks#2](https://github.com/embeddedos-org/eBooks/issues/2) (one checklist; P1 gaps have their own linked issues). Organisation-level gaps found in the first pass became backlog items EI27 to EI35 in the [ecosystem backlog](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/backlog/ecosystem-backlog.yaml). Gaps found in the second pass (2026-12-16, design-flow traceability) are in the "Second pass" section of [eBooks#2](https://github.com/embeddedos-org/eBooks/issues/2); those whose fix belongs in the organisation design are tracked there by EI36 to EI40 in the [ecosystem backlog](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/backlog/ecosystem-backlog.yaml) or by open decisions OD-13 to OD-16 ([open decisions](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/open-decisions.md)).
 
 ## Gaps
 
@@ -147,7 +147,7 @@ The gaps in this set that no existing backlog item covered are tracked in [eBook
 | ADR-204 reference record missing | No `decisions/` directory at 9fd0b52; ADR-204 lists `decisions/RATIFY-ADR-204.md` for eBooks | [eBooks#1](https://github.com/embeddedos-org/eBooks/issues/1) |
 | eBooks is missing from the governance inventory | `.github` `governance/repositories.json` has 26 entries and no eBooks entry; open decision OD-1 | EI01 ([embeddedos-stack#66](https://github.com/embeddedos-org/embeddedos-stack/issues/66)) |
 | No named owner or CODEOWNERS file | No `CODEOWNERS` or `.github/CODEOWNERS` in this repository; owners are open decision OD-7 | OD-7; EI12 ([embeddedos-stack#69](https://github.com/embeddedos-org/embeddedos-stack/issues/69)) |
-| Contract index records no eBooks rows although EI11b, which eBooks co-owns, references EC06 and EC07 | `contract-index.csv` rows EC06 and EC07 list portals, not eBooks, as consumers | EI11b ([EoStudio#150](https://github.com/embeddedos-org/EoStudio/issues/150)) |
+| Contract index records no eBooks rows although EI11b, which eBooks co-owns, references EC06 and EC07 | `contract-index.csv` lists no eBooks row: EC06 consumers are release reviewers, embeddedos-stack and the portals, and EC07 consumers are embeddedos-stack and ebuild | EI11b ([EoStudio#150](https://github.com/embeddedos-org/EoStudio/issues/150)) |
 | No layer or plane for eBooks in the adoption map | adoption-map row for eBooks gives role "Books" only | EI30 ([.github#62](https://github.com/embeddedos-org/.github/issues/62)) |
 | Register F12, S2-28 and S2-29 owner "eBooks/developer portal + component docs" has no implementation here and no matching role in the adoption map, architecture §2 or EI11b | `capability-register.md` rows F12, S2-28, S2-29; traceability table above | tracked in [eBooks#2](https://github.com/embeddedos-org/eBooks/issues/2) |
 | No component-catalog cluster for documentation or education; catalog family F omits eBooks | `baseline/component-catalog.md` | tracked in [eBooks#2](https://github.com/embeddedos-org/eBooks/issues/2) |

@@ -17,7 +17,7 @@
 | Versioned exercises (target) | Not defined | Not present | None yet; EI29 asks for a row or a "no row needed" decision |
 | API reference pages (register F12 and S2-29, target) | Not defined; the GitBook schema offers an `openapi` map, which is unused | Not present | None |
 
-The [contract index](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/contracts/contract-index.csv) has no row in which eBooks is producer or consumer.
+The [contract index](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/contracts/contract-index.csv) has no row in which eBooks is producer or consumer.
 
 ## Flow diagram
 
@@ -37,7 +37,7 @@ Dotted edges are target.
 
 ## Flow-matrix participation
 
-The baseline [flow matrix](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/baseline/flow-matrix.csv) defines flows F01 to F34 between zones Z0 to Z6. eBooks produces and carries none of them: flows F01 to F23, F26 and F27 move device data, authority, events, maintenance or provisioning between runtime zones, and flows F24 and F25 move release candidates and signed releases, which eBooks does not have. The only row that can apply to eBooks is a forbidden flow that every repository with CI must deny:
+The baseline [flow matrix](https://github.com/embeddedos-org/.github/blob/docs/ecosystem-v10-2-1/docs/ecosystem/baseline/flow-matrix.csv) defines flows F01 to F34 between zones Z0 to Z6. eBooks produces and carries none of them: flows F01 to F23, F26 and F27 move device data, authority, events, maintenance or provisioning between runtime zones, and flows F24 and F25 move release candidates and signed releases, which eBooks does not have. The only row that can apply to eBooks is a forbidden flow that every repository with CI must deny:
 
 | Flow | Source | Destination | Required authority or constraint | Negative acceptance | eBooks role |
 | --- | --- | --- | --- | --- | --- |
