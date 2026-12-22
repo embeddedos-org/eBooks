@@ -1,23 +1,32 @@
 # EoS Documentation
 
-Welcome to the documentation hub for the **Embedded Operating Systems Research Foundation (EoS)** — the open-source home of the **Embedded Open Operating System for Physical AI**.
-
-Everything we build in the open lives at [github.com/embeddedos-org](https://github.com/embeddedos-org). These books explain how it works and how to use it.
+**EoS is the Open Operating System for Physical AI.**
 
 {% hint style="info" %}
-New here? Start with **Getting started**, then browse the **Projects**.
+**Golden rule:** The model proposes. The Policy Broker decides. The deterministic controller acts.
 {% endhint %}
 
-## What you'll find
+AI proposes actions. A Policy Broker decides. Deterministic control executes. Everything is measured, signed, and supported for 10–20 years.
 
-* **Getting started** — set up your environment and run your first build.
-* **Projects** — a dedicated book for each EoS project: overview, setup, architecture, usage and roadmap.
-* **Contributing** — how to propose changes, open pull requests and follow our conventions.
+## Core promise
 
-## About EoS
+* Keep real-time control deterministic and safe
+* Let modern AI (agents, World Models, local and cloud models) evolve freely
+* Deliver real multi-year Long-Term Support (LTS)
+* Build on trusted open-source foundations — Zephyr LTS, Yocto LTS, Mosquitto, Ollama/LiteRT, MCP, GStreamer, PipeWire
 
-EoS is a 501(c)(3) non-profit advancing open-source operating systems for physical and embedded AI. We develop the core OS, tooling and research entirely in public.
+## What makes EoS different
 
-* Website — [embeddedos.org](https://embeddedos.org)
-* Source — [github.com/embeddedos-org](https://github.com/embeddedos-org)
-* Community — [eos.discourse.group](https://eos.discourse.group)
+* **Safety** — AI never has direct actuator authority; the Policy & Capability Broker is mandatory.
+* **Longevity** — designed for 10–20+ year support from day one.
+* **Evidence** — every release ships measured resource usage and failure tests.
+* **Openness** — composes the best open-source projects; EoS owns the policy, contracts, evidence and longevity layers.
+
+## How these docs are organized
+
+* **Architecture** — the layered model, domain separation, profiles and the Policy Broker.
+* **Products & Components** — a book per EoS component and product (eBoot, ebuild, Policy Broker, AI Control Plane, Kernel, Edge Kit…).
+* **Roadmap** — the Phase 0–3 development plan.
+* **Getting started** and **Contributing**.
+
+Source: [github.com/embeddedos-org](https://github.com/embeddedos-org) · Website: [embeddedos.org](https://embeddedos.org)
